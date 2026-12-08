@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bank Statement Loans for Self-Employed Owners</title>
+<meta name="claude:search" content="A one-page mortgage website for self-employed business owners that explains bank statement loans, where 12 or 24 months of bank statements are used instead of tax returns. Visitors read how it works, who it fits and what to have ready, then request a call from a loan officer through a short form. Clean navy and blue landing page with a headshot, step diagram, checklist and FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: calm, plain-spoken, trustworthy; a loan officer explaining it across the desk
+   IDEA: a stack of bank statements that turns into qualifying income
+   PICTURE: Graham's portrait card over a fanned stack of statements; a deposits-to-income strip below
+   COLOUR and TYPE: deep navy bands, ALCOVA blue accent, white panels; Plus Jakarta Sans + Inter
+   LAYOUT: hero, problem, how it works, fit, get ready, FAQ, request-a-call form, disclosures */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1626);--soft:light-dark(#f2f6fb,#112035);--ink:light-dark(#13223a,#e8eef7);--mute:light-dark(#4b5b72,#a7b5c9);
+--line:light-dark(#d8e1ec,#243a57);--navy:#0d2440;--navy2:#143259;--blue:light-dark(#1d63c9,#5b9bf0);--blueBtn:#1d63c9;--hi:light-dark(#fff1b8,#5a4a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.soft{background:var(--soft)}
+.dark{background:var(--navy);color:#eaf1fb}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.dark .lede{color:#bcd0ea}
+.ph{background:var(--hi);border-radius:4px;padding:0 4px;outline:1px dashed #c9a400;outline-offset:-1px}
+.preview{background:#fff1b8;color:#4a3b00;font-size:14px;padding:10px max(5vw,18px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.preview button{font:inherit;background:none;border:1px solid #9c8000;border-radius:8px;padding:6px 12px;color:inherit;cursor:pointer;min-height:36px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px max(5vw,18px);background:var(--navy);color:#fff}
+.brand{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:17px}
+.brand small{display:block;font:500 13px Inter,sans-serif;color:#a9c0de}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--blueBtn);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#1857b3;transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.preview button:focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+.btn.ghost{background:transparent;border:1.5px solid #5d84b8;color:#fff}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:clamp(36px,6vw,84px) max(5vw,18px) clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero p.lede{color:#c8d8ee;margin:18px 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.chips li{font-size:14px;color:#d8e5f6;border:1px solid #33557f;border-radius:999px;padding:5px 12px}
+.stage{position:relative;aspect-ratio:1/1.02;max-width:460px;width:100%;justify-self:center}
+.sheet{position:absolute;width:62%;aspect-ratio:.78;background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.28);padding:16px 14px}
+.sheet i{display:block;height:7px;border-radius:4px;background:#dfe7f2;margin:9px 0}
+.sheet i.b{background:#9fc0ec;width:60%}.sheet i.s{width:75%}.sheet i.m{width:45%}
+.sheet.s1{left:0;top:10%;transform:rotate(-9deg)}.sheet.s2{left:10%;top:4%;transform:rotate(-3deg)}
+.portrait{position:absolute;right:0;bottom:0;width:72%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.portrait div{padding:12px 16px 14px;color:#13223a}
+.portrait b{font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;display:block}
+.portrait span{font-size:14px;color:#4b5b72}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.compare{display:grid;gap:12px}
+.row{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.bar{height:14px;border-radius:7px;background:var(--line);margin-top:10px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:7px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;counter-reset:s;padding:0;list-style:none}
+.flow li{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px}
+.flow li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blueBtn);color:#fff;font:700 15px "Plus Jakarta Sans",sans-serif;margin-bottom:12px}
+.flow p{color:var(--mute);font-size:15.5px;margin:0}
+.formula{margin-top:22px;border-left:4px solid var(--blue);background:var(--soft);padding:14px 18px;border-radius:0 12px 12px 0;font-size:15.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:20px}
+.card p{color:var(--mute);font-size:15.5px;margin:0}
+.fitlist{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fitlist li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--blueBtn);display:grid;place-items:center;margin-top:2px}
+.tick svg{width:12px;height:12px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.check li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.box{flex:none;width:20px;height:20px;border:2px solid var(--blue);border-radius:5px;margin-top:3px}
+.note{font-size:15px;color:var(--mute)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-weight:600;font-size:17px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:24px;color:var(--blue);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:16px;margin:0;max-width:70ch}
+.formwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.me{display:flex;gap:16px;align-items:center;margin:20px 0}
+.me img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #33557f}
+.me b{font-family:"Plus Jakarta Sans",sans-serif;font-size:19px;display:block}
+.me span{color:#bcd0ea;font-size:14.5px}
+form,.done{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
+label .opt{font-weight:400;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+.consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute);line-height:1.5}
+.consent input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--blueBtn)}
+.err{color:#c0362c;font-size:14px;min-height:20px;margin:4px 0 10px}
+.hp{position:absolute;left:-9999px}
+form .btn{width:100%}
+.done h3{font-size:24px;margin-bottom:8px}
+footer{background:#081a2f;color:#a9bbd3;font-size:13.5px;padding:36px max(5vw,18px)}
+footer p{max-width:110ch}
+footer b{color:#e6eef9}
+.ehl{display:inline-flex;align-items:center;gap:8px;margin-top:6px;color:#e6eef9}
+.credit{margin-top:18px;font-size:13px;color:#7f93ae}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap,.two,.formwrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:380px}}
+@media(max-width:600px){.flow,.fitlist,.f2{grid-template-columns:minmax(0,1fr)}.hero .cta .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="preview" id="pv"><span><b>Preview.</b> Highlighted items are placeholders, and the form doesn't send yet.</span><button type="button" id="pvx">Hide note</button></div>
+
+<header class="top">
+  <div class="brand">Graham Pruitt<small>Mortgage Loan Officer · ALCOVA Mortgage</small></div>
+  <a class="btn ghost" href="#call">Request a call</a>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Self-employed? Qualify on what your business actually deposits.</h1>
+      <p class="lede">A bank statement loan uses 12 or 24 months of your bank statements in place of tax returns, so the write-offs that save you money at tax time don't shrink what you can buy.</p>
+      <div class="cta"><a class="btn" href="#call">Request a call</a><a class="btn ghost" href="#how">See how it works</a></div>
+      <ul class="chips"><li>Business owners</li><li>1099 contractors</li><li>Freelancers</li><li>No tax returns used for income</li></ul>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="sheet s1"><i class="b"></i><i></i><i class="s"></i><i></i><i class="m"></i><i></i><i class="s"></i><i></i></div>
+      <div class="sheet s2"><i class="b"></i><i></i><i class="s"></i><i></i><i class="m"></i><i></i><i class="s"></i><i></i></div>
+      <div class="portrait"><img src="graham.jpg" alt=""><div><b>Graham Pruitt</b><span>Mortgage Loan Officer · <span class="ph">NMLS ID</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>The tax return trap</h2>
+      <p class="lede">Business owners legally write off mileage, equipment, depreciation and overhead. That's smart tax planning, but it lowers the net income on your Schedule C or K-1, and that lower number is what a conventional loan uses to decide what you can afford.</p>
+      <p class="lede">A bank statement loan looks at the cash flowing through your accounts instead.</p>
+    </div>
+    <div class="compare" role="img" aria-label="Illustration: income on a tax return looks smaller than the cash flow shown in bank statements">
+      <div class="row"><b>What a tax return shows</b><div class="note">Net income after write-offs</div><div class="bar"><span style="width:38%;background:#9aa9bd"></span></div></div>
+      <div class="row"><b>What your bank statements show</b><div class="note">Business cash flow, after a standard expense factor</div><div class="bar"><span style="width:82%;background:var(--blueBtn)"></span></div></div>
+      <p class="note" style="margin:4px 2px 0">Illustration only. Your figures depend on your statements and the program.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">It's a Non-QM mortgage, which means it verifies income in a different way than a standard loan. Here's how your income is figured.</p>
+    <ol class="flow">
+      <li><h3>Share your statements</h3><p>12 or 24 consecutive months of personal or business bank statements, as full PDFs.</p></li>
+      <li><h3>Count eligible deposits</h3><p>Transfers between your own accounts, loan or credit-line advances, refunds and returned items are left out.</p></li>
+      <li><h3>Apply an expense factor</h3><p>A standard ratio for your industry, or a lower one backed by a P&amp;L or letter from your CPA where allowed.</p></li>
+      <li><h3>Apply your ownership share</h3><p>Your share of the business sets the monthly income used to qualify.</p></li>
+    </ol>
+    <div class="formula"><b>Monthly income</b> = (eligible deposits ÷ number of months) × (1 − expense factor) × your ownership share</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Who it fits</h2>
+      <p class="lede">Typically people with about 2 years of self-employment and strong cash flow, whose tax returns undersell what they earn.</p>
+      <ul class="fitlist">
+        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Sole proprietors</li>
+        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>LLC, S-corp and partnership owners</li>
+        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>1099 contractors</li>
+        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Freelancers and consultants</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <div class="grid3" style="grid-template-columns:minmax(0,1fr);margin-top:0">
+        <div class="card"><h3>Homes it can finance</h3><p>Primary residences, second homes and investment properties.</p></div>
+        <div class="card"><h3>Still a full review</h3><p>Non-QM isn't subprime. There's still a credit review, cash reserves, an appraisal and an ability-to-repay check.</p></div>
+        <div class="card"><h3>The trade-off</h3><p>Expect a larger down payment and somewhat higher rates than a conventional loan. Graham can walk you through your options.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap two">
+    <div>
+      <h2>Talk before you're under contract</h2>
+      <p class="lede">Bank statement underwriting is done by hand, so it pays to have your statements reviewed before you start making offers. On a first call Graham will usually ask:</p>
+      <ul class="check">
+        <li><span class="box"></span>How many years you've been self-employed</li>
+        <li><span class="box"></span>What share of the business you own</li>
+        <li><span class="box"></span>Roughly what your deposits look like over 12 to 24 months</li>
+        <li><span class="box"></span>Your target price, down payment and reserves</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What helps</h2>
+      <ul class="check">
+        <li><span class="box"></span><span><b>Full PDF statements</b>, every page, for consecutive months</span></li>
+        <li><span class="box"></span><span><b>One account for business</b>. Mixing personal and business money, or switching banks partway, makes tracking harder.</span></li>
+        <li><span class="box"></span><span><b>A paper trail for large deposits</b>. Unexplained lump sums or non-business transfers aren't counted.</span></li>
+        <li><span class="box"></span><span><b>Steady deposits</b>. Repeated overdraft fees or a sharp recent drop can draw questions.</span></li>
+        <li><span class="box"></span><span><b>Your CPA's contact</b>, in case a P&amp;L or letter can help.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="max-width:860px">
+    <h2>Questions people ask</h2>
+    <details><summary>Personal or business statements: which is better?</summary><p>Personal statements work well when deposits are clean and easy to follow. Business statements often suit higher-revenue businesses with low overhead, with an expense factor applied.</p></details>
+    <details><summary>Why aren't all of my deposits counted?</summary><p>Underwriters take out items that aren't income, such as transfers between your own accounts, loan or credit-line advances, refunds and returned items.</p></details>
+    <details><summary>How is the expense factor set?</summary><p>Programs use standard expense ratios for your industry or program, or may allow a lower ratio supported by an eligible P&amp;L or letter from your CPA.</p></details>
+    <details><summary>Can I use this if I'm paid on a W-2?</summary><p>Not for W-2 wages from a primary job. A co-borrower can bring W-2 income, and side self-employment may qualify under program rules.</p></details>
+    <details><summary>How long do I need to be self-employed?</summary><p>Most programs look for about 2 years. The exact rules vary by investor.</p></details>
+  </div>
+</section>
+
+<section class="band dark" id="call">
+  <div class="wrap formwrap">
+    <div>
+      <h2>Request a call</h2>
+      <p class="lede">Tell Graham a little about your business and when to reach you. He'll call to talk through whether a bank statement loan fits.</p>
+      <div class="me"><img src="graham.jpg" alt="Graham Pruitt"><div><b>Graham Pruitt</b><span>Mortgage Loan Officer, ALCOVA Mortgage<br><span class="ph" style="color:#13223a">NMLS ID</span></span></div></div>
+      <p class="note" style="color:#9fb5d3">Requesting a call isn't a loan application and doesn't pull your credit.</p>
+    </div>
+    <div>
+      <form id="f" novalidate>
+        <div class="f2">
+          <label>Full name<input name="name" autocomplete="name" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <div class="f2">
+          <label>Self-employed for<select name="years" required><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 2 years</option><option>2 to 5 years</option><option>More than 5 years</option></select></label>
+          <label>Best time to call<select name="time" required><option value="">Choose one</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label>
+        </div>
+        <label>Type of business<select name="biz" required><option value="">Choose one</option><option>Sole proprietor</option><option>LLC or S-corp owner</option><option>Partnership</option><option>1099 contractor</option><option>Freelancer or consultant</option><option>Other</option></select></label>
+        <label>What kind of business? <span class="opt">(optional)</span><input name="what" placeholder="For example, landscaping, consulting, trucking"></label>
+        <label>Anything else? <span class="opt">(optional)</span><textarea name="note" placeholder="Buying, refinancing, timing, questions"></textarea></label>
+        <input class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree that Graham Pruitt of ALCOVA Mortgage may contact me by phone, text or email about this request, including with automated technology. Consent isn't a condition of any purchase. Message and data rates may apply; reply STOP to opt out of texts.</span></label>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" type="submit" id="go">Request my call</button>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1">
+        <h3 id="dh">Thanks, your request is in.</h3>
+        <p id="dp">Graham will reach out soon.</p>
+        <p class="note" id="dn" hidden>Preview: nothing was sent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Graham Pruitt</b>, Mortgage Loan Officer, <span class="ph" style="color:#13223a">NMLS ID</span></p>
+    <p><b>ALCOVA Mortgage, LLC</b> | NMLS ID# 40508 | <a href="https://www.nmlsconsumeraccess.org" style="color:#a9c9f2">www.nmlsconsumeraccess.org</a> | 308 Market St. SE, Roanoke VA 24011 | 855.462.5268 | Georgia Residential Mortgage Licensee# 42101 | Licensed by the N.J. Department of Banking and Insurance.</p>
+    <p>This is not a commitment to lend. All loans are subject to credit approval and underwriting. Credit score, loan-to-value, reserve, expense factor and prepayment rules vary by investor and program and may change without notice.</p>
+    <div class="ehl"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3L2 12h3v13h18V12h3z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="14" width="10" height="2.4" fill="currentColor"/><rect x="9" y="18.5" width="10" height="2.4" fill="currentColor"/></svg>Equal Housing Lender</div>
+    <div class="credit">Site by NM2TECH</div>
+  </div>
+</footer>
+
+<script>
+{
+  // Set LEAD_ENDPOINT to the deployed /api/lead URL to send requests to Graham. Empty = preview mode.
+  const LEAD_ENDPOINT = "";
+  const f = document.getElementById('f'), err = document.getElementById('err'), go = document.getElementById('go');
+  const done = document.getElementById('done');
+  document.getElementById('pvx').addEventListener('click', () => { document.getElementById('pv').hidden = true; });
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const d = Object.fromEntries(new FormData(f));
+    d.consent = f.consent.checked;
+    if (d.company_site) return;
+    const missing = [];
+    if (!d.name.trim()) missing.push('your name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) missing.push('a valid email');
+    if (d.phone.replace(/\D/g, '').length < 10) missing.push('a 10-digit phone number');
+    if (!d.years) missing.push('how long you’ve been self-employed');
+    if (!d.biz) missing.push('your type of business');
+    if (!d.time) missing.push('the best time to call');
+    if (missing.length) { err.textContent = 'Please add ' + missing.join(', ') + '.'; return; }
+    if (!d.consent) { err.textContent = 'Please tick the box so Graham can contact you.'; return; }
+    go.disabled = true; go.textContent = 'Sending…';
+    let sent = false;
+    if (LEAD_ENDPOINT) {
+      try {
+        const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (!r.ok) throw new Error();
+        sent = true;
+      } catch (_) {
+        go.disabled = false; go.textContent = 'Request my call';
+        err.textContent = 'Something went wrong sending your request. Please try again in a moment.';
+        return;
+      }
+    }
+    const first = d.name.trim().split(/\s+/)[0];
+    document.getElementById('dh').textContent = 'Thanks, ' + first + '. Your request is in.';
+    const t = d.time === 'Any time' ? 'soon' : 'in the ' + d.time.toLowerCase();
+    document.getElementById('dp').textContent = 'Graham will call you ' + t + ' at the number you gave. If you have your recent bank statements handy, it helps to have them nearby.';
+    document.getElementById('dn').hidden = sent;
+    f.hidden = true; done.hidden = false; done.focus();
+  });
+}
+</script>
+</body>
+</html>
