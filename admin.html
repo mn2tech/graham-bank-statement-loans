@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pipeline · Graham Pruitt</title>
+<style>
+:root{--ink:#0d1b2e;--mute:#5a6b82;--line:#dbe3ee;--soft:#f3f6fb;--bg:#fff;--navy:#0b2545;--blue:#1d6fe0;--red:#c0362c;--redbg:#fdecea;--green:#1b7f4b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--soft)}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--navy);color:#fff;padding:14px max(4vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-size:17px}.top .who{color:#a9bfdc;font-size:13px}
+.top .sp{flex:1}
+.ghost{background:transparent;border:1px solid #4f6d93;color:#fff;border-radius:9px;padding:7px 12px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{border:0;background:#e3eaf4;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--blue);color:#fff}
+.tab .n{opacity:.75;font-weight:500;margin-left:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input[type=search]{flex:1 1 220px;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13.5px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--blue);background:#e8f1fe;color:#0c4ba3;font-weight:600}
+.chip.od{border-color:#f0b7b1;color:var(--red)}
+.chip.od[aria-pressed=true]{background:var(--redbg)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card.overdue{border-color:#f0b7b1;box-shadow:inset 4px 0 0 var(--red)}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.head .nm{font-weight:700;font-size:16.5px}
+.meta{color:var(--mute);font-size:13.5px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;background:#eef2f8;color:#3d5170}
+.tag.red{background:var(--redbg);color:var(--red)}
+.info{margin:6px 0 10px;font-size:14.5px}
+.info a{color:#0c4ba3}
+.info .q{color:var(--mute)}
+.ctl{display:grid;grid-template-columns:200px 170px minmax(0,1fr);gap:10px;align-items:start}
+.ctl label{font-size:12.5px;font-weight:600;color:var(--mute);display:block}
+.ctl select,.ctl input,.ctl textarea{display:block;width:100%;margin-top:3px;border:1.5px solid var(--line);border-radius:9px;padding:7px 9px;background:#fff}
+.ctl textarea{min-height:40px;resize:vertical}
+.saved{font-size:12px;color:var(--green);min-height:16px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.login h1{font-size:21px;margin:0 0 4px}.login p{margin:0 0 16px;color:var(--mute)}
+.login input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:12px}
+.login .btn{width:100%;padding:11px}
+.err{color:var(--red);min-height:20px;font-size:14px}
+details.add{background:#fff;border:1px dashed #b7c6da;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+details.add summary{cursor:pointer;font-weight:600;color:#0c4ba3}
+.addf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.addf input,.addf select{border:1.5px solid var(--line);border-radius:9px;padding:8px 9px;min-width:0}
+.note{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+@media(max-width:720px){.ctl{grid-template-columns:1fr 1fr}.ctl .nt{grid-column:1/-1}.addf{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="loginView" hidden>
+  <form class="login" id="lf">
+    <h1>Pipeline sign in</h1>
+    <p>Graham Pruitt · bank statement loan page</p>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="Admin password" required>
+    <div class="err" id="lerr" role="alert"></div>
+    <button class="btn" type="submit" id="lgo">Sign in</button>
+  </form>
+</div>
+
+<div id="appView" hidden>
+  <div class="top"><div><b>Pipeline</b><div class="who">Graham Pruitt · ALCOVA Mortgage</div></div><span class="sp"></span><button class="ghost" id="out">Sign out</button></div>
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="leads" aria-selected="true">Leads<span class="n" id="nleads"></span></button>
+      <button class="tab" role="tab" data-t="partners" aria-selected="false">Partners<span class="n" id="npartners"></span></button>
+    </div>
+    <p class="note" id="tabnote"></p>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search name, phone, email, town" aria-label="Search">
+      <a class="btn sec" id="csv" href="#">Export CSV</a>
+    </div>
+    <div class="chips" id="chips"></div>
+    <details class="add" id="addBox" hidden>
+      <summary>Add a partner</summary>
+      <form class="addf" id="af">
+        <input name="name" placeholder="Business name" required>
+        <select name="category"><option>CPA</option><option>Bookkeeper</option><option>Tax preparer</option><option>Other</option></select>
+        <input name="phone" placeholder="Business phone">
+        <input name="address" placeholder="Street address">
+        <input name="city" placeholder="Town">
+        <input name="website" placeholder="Website">
+        <button class="btn" type="submit">Add</button>
+        <span class="err" id="aerr"></span>
+      </form>
+    </details>
+    <div id="list"></div>
+  </main>
+</div>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const API = '/api/admin';
+  const DONE = { leads: ['Closed', 'Lost'], partners: ['Not interested'] };
+  const NOTES = {
+    leads: 'People who asked Graham to call them through the page. Tick a stage as you go; overdue follow-ups show in red.',
+    partners: 'Local CPAs, bookkeepers and tax preparers from their own public websites. Business details only. Reach out one at a time.'
+  };
+  const state = { tab: 'leads', data: {}, stages: {}, filter: 'All', q: '' };
+  const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  async function api(method, params, body) {
+    const url = API + (params ? '?' + new URLSearchParams(params) : '');
+    const r = await fetch(url, { method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && params && params.action !== 'me') { show(false); }
+    return { ok: r.ok && j.ok, status: r.status, ...j };
+  }
+  function show(authed) { $('#loginView').hidden = authed; $('#appView').hidden = !authed; if (!authed) setTimeout(() => $('#pw').focus(), 0); }
+
+  const isOverdue = (r, t) => r.follow_up && String(r.follow_up).slice(0, 10) < today() && !DONE[t].includes(r.stage);
+  const isDue = (r, t) => r.follow_up && String(r.follow_up).slice(0, 10) <= today() && !DONE[t].includes(r.stage);
+  const fmtDate = (v) => v ? new Date(v).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+
+  function el(tag, props = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }
+    for (const k of kids) if (k != null && k !== false) e.append(k);
+    return e;
+  }
+
+  async function load(t) {
+    const r = await api('GET', { action: 'list', type: t });
+    if (!r.ok) { $('#list').replaceChildren(el('div', { class: 'empty', text: r.error || 'Couldn’t load. Try again.' })); return; }
+    state.data[t] = r.rows; state.stages[t] = r.stages;
+    $('#n' + t).textContent = r.rows.length;
+    if (t === state.tab) render();
+  }
+
+  function render() {
+    const t = state.tab, rows = state.data[t] || [], stages = state.stages[t] || [];
+    $('#tabnote').textContent = NOTES[t];
+    $('#addBox').hidden = t !== 'partners';
+    $('#csv').href = API + '?' + new URLSearchParams({ action: 'csv', type: t });
+    const overdueN = rows.filter((r) => isOverdue(r, t)).length;
+    const chipNames = ['All', ...stages, 'Due'];
+    $('#chips').replaceChildren(...chipNames.map((s) => {
+      const n = s === 'All' ? rows.length : s === 'Due' ? rows.filter((r) => isDue(r, t)).length : rows.filter((r) => r.stage === s).length;
+      const c = el('button', { class: 'chip' + (s === 'Due' ? ' od' : ''), type: 'button', 'aria-pressed': String(state.filter === s) },
+        s === 'Due' ? `Follow up due (${n})${overdueN ? ', ' + overdueN + ' overdue' : ''}` : `${s} (${n})`);
+      c.onclick = () => { state.filter = s; render(); };
+      return c;
+    }));
+    const q = state.q.toLowerCase();
+    let list = rows.filter((r) => state.filter === 'All' || (state.filter === 'Due' ? isDue(r, t) : r.stage === state.filter));
+    if (q) list = list.filter((r) => [r.name, r.phone, r.email, r.city, r.area, r.what, r.category, r.notes].some((v) => v && String(v).toLowerCase().includes(q)));
+    if (state.filter === 'Due' || state.filter === 'All') list = [...list].sort((a, b) => (isOverdue(b, t) - isOverdue(a, t)) || 0);
+    if (!list.length) {
+      $('#list').replaceChildren(el('div', { class: 'empty', text: rows.length ? 'Nothing matches.' : (t === 'leads' ? 'No requests yet. New ones from the page land here.' : 'No partners yet.') }));
+      return;
+    }
+    $('#list').replaceChildren(...list.map((r) => card(r, t, stages)));
+  }
+
+  function card(r, t, stages) {
+    const od = isOverdue(r, t);
+    const head = el('div', { class: 'head' }, el('span', { class: 'nm', text: r.name }),
+      t === 'leads' ? el('span', { class: 'meta', text: 'Asked ' + fmtDate(r.created_at) + (r.source && r.source !== 'direct' ? ' · via ' + r.source : '') })
+                    : el('span', { class: 'tag', text: r.category || 'Partner' }),
+      od ? el('span', { class: 'tag red', text: 'Follow-up overdue' }) : null);
+    let info;
+    if (t === 'leads') {
+      info = el('div', { class: 'info' },
+        el('a', { href: 'tel:' + String(r.phone).replace(/[^\d+]/g, ''), text: r.phone }), ' · ',
+        el('a', { href: 'mailto:' + r.email, text: r.email }),
+        el('br'),
+        el('span', { class: 'q', text: [r.biz, r.what, r.years ? 'self-employed ' + r.years.toLowerCase() : '', r.best_time ? 'best time: ' + r.best_time.toLowerCase() : ''].filter(Boolean).join(' · ') }),
+        r.note ? el('div', { text: '“' + r.note + '”' }) : null);
+    } else {
+      const site = r.website && /^https?:\/\//i.test(r.website) ? r.website : null;
+      info = el('div', { class: 'info' },
+        el('span', { text: [r.address, r.city, r.state, r.zip].filter(Boolean).join(', ') || r.area || '' }), el('br'),
+        r.phone ? el('a', { href: 'tel:' + String(r.phone).replace(/[^\d+]/g, ''), text: r.phone }) : null,
+        r.phone && site ? ' · ' : null,
+        site ? el('a', { href: site, target: '_blank', rel: 'noopener noreferrer', text: site.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '') }) : null);
+    }
+    const saved = el('div', { class: 'saved' });
+    const sel = el('select', {}, ...stages.map((s) => { const o = el('option', { text: s }); if (s === r.stage) o.selected = true; return o; }));
+    const fu = el('input', { type: 'date', value: r.follow_up ? String(r.follow_up).slice(0, 10) : '' });
+    const nt = el('textarea', { placeholder: 'Notes' }); nt.value = r.notes || '';
+    async function save(fields) {
+      saved.textContent = 'Saving…'; saved.style.color = '';
+      const res = await api('POST', null, { action: 'update', type: t, id: r.id, ...fields });
+      if (res.ok && res.row) { Object.assign(r, res.row); saved.textContent = 'Saved'; setTimeout(() => { if (saved.textContent === 'Saved') saved.textContent = ''; }, 1800); render(); }
+      else { saved.textContent = 'Didn’t save. Try again.'; saved.style.color = 'var(--red)'; }
+    }
+    sel.onchange = () => save({ stage: sel.value });
+    fu.onchange = () => save({ follow_up: fu.value || null });
+    nt.onblur = () => { if ((r.notes || '') !== nt.value) save({ notes: nt.value }); };
+    const ctl = el('div', { class: 'ctl' },
+      el('label', {}, 'Stage', sel), el('label', {}, 'Next follow-up', fu), el('label', { class: 'nt' }, 'Notes', nt, saved));
+    return el('div', { class: 'card' + (od ? ' overdue' : '') }, head, info, ctl);
+  }
+
+  document.querySelectorAll('.tab').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    state.tab = b.dataset.t; state.filter = 'All'; render();
+  });
+  $('#q').oninput = (e) => { state.q = e.target.value; render(); };
+  $('#lf').onsubmit = async (e) => {
+    e.preventDefault(); $('#lerr').textContent = ''; $('#lgo').disabled = true;
+    const r = await api('POST', null, { action: 'login', password: $('#pw').value });
+    $('#lgo').disabled = false;
+    if (r.ok) { $('#pw').value = ''; show(true); load('leads'); load('partners'); }
+    else $('#lerr').textContent = r.error || 'Couldn’t sign in.';
+  };
+  $('#out').onclick = async () => { await api('POST', null, { action: 'logout' }); show(false); state.data = {}; };
+  $('#af').onsubmit = async (e) => {
+    e.preventDefault(); $('#aerr').textContent = '';
+    const d = Object.fromEntries(new FormData(e.target));
+    const r = await api('POST', null, { action: 'add', type: 'partners', ...d });
+    if (r.ok) { e.target.reset(); (state.data.partners ||= []).unshift(r.row); $('#npartners').textContent = state.data.partners.length; render(); }
+    else $('#aerr').textContent = r.error || 'Couldn’t add.';
+  };
+  api('GET', { action: 'me' }).then((r) => { show(!!r.authed); if (r.authed) { load('leads'); load('partners'); } });
+}
+</script>
+</body>
+</html>

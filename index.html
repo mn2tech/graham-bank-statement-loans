@@ -105,6 +105,7 @@ textarea{min-height:84px;resize:vertical}
 .consent input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--blueBtn)}
 .err{color:#c0362c;font-size:14px;min-height:20px;margin:4px 0 10px}
 .hp{position:absolute;left:-9999px}
+.privacy{font-size:13px;color:var(--mute);line-height:1.5;margin:-4px 0 6px}
 form .btn{width:100%}
 .done h3{font-size:24px;margin-bottom:8px}
 footer{background:#081a2f;color:#a9bbd3;font-size:13.5px;padding:36px max(5vw,18px)}
@@ -120,7 +121,6 @@ a.nmls{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
-<div class="preview" id="pv"><span><b>Preview.</b> The form doesn't send yet.</span><button type="button" id="pvx">Hide note</button></div>
 
 <header class="top">
   <div class="brand">Graham Pruitt<small>Mortgage Loan Officer · ALCOVA Mortgage</small></div>
@@ -255,6 +255,7 @@ a.nmls{color:inherit;text-decoration:underline;text-underline-offset:2px}
         <label>Anything else? <span class="opt">(optional)</span><textarea name="note" placeholder="Buying, refinancing, timing, questions"></textarea></label>
         <input class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="consent"><input type="checkbox" name="consent" required><span>I agree that Graham Pruitt of ALCOVA Mortgage may contact me by phone, text or email about this request, including with automated technology. Consent isn't a condition of any purchase. Message and data rates may apply; reply STOP to opt out of texts.</span></label>
+        <p class="privacy">Privacy: we collect your name, phone, email and the answers above only so Graham can contact you about this request.</p>
         <div class="err" id="err" role="alert"></div>
         <button class="btn" type="submit" id="go">Request my call</button>
       </form>
@@ -280,16 +281,17 @@ a.nmls{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
 <script>
 {
-  // Set LEAD_ENDPOINT to the deployed /api/lead URL to send requests to Graham. Empty = preview mode.
-  const LEAD_ENDPOINT = "";
+  // Requests are saved by /api/lead (and emailed to Graham once his address is set).
+  const LEAD_ENDPOINT = "/api/lead";
+  const SRC = (new URLSearchParams(location.search).get('src') || 'direct').replace(/[^\w.\-]/g, '').slice(0, 60) || 'direct';
   const f = document.getElementById('f'), err = document.getElementById('err'), go = document.getElementById('go');
   const done = document.getElementById('done');
-  document.getElementById('pvx').addEventListener('click', () => { document.getElementById('pv').hidden = true; });
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     err.textContent = '';
     const d = Object.fromEntries(new FormData(f));
     d.consent = f.consent.checked;
+    d.src = SRC;
     if (d.company_site) return;
     const missing = [];
     if (!d.name.trim()) missing.push('your name');
